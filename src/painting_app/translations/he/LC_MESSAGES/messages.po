@@ -1,0 +1,213 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: painting-app 0.1.0\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n == 1 ? 0 : n == 2 ? 1 : "
+"(n < 0 || n > 10) && n % 10 == 0 ? 2 : 3);\n"
+
+msgid "Painting Playground"
+msgstr "מגרש הציור"
+
+msgid "Skip to content"
+msgstr "דלגו לתוכן"
+
+msgid "Language"
+msgstr "שפה"
+
+msgid "Choose a picture"
+msgstr "בחרו ציור"
+
+msgid "Make something colorful"
+msgstr "יוצרים משהו צבעוני"
+
+msgid "Choose a picture to paint"
+msgstr "בחרו ציור לצביעה"
+
+msgid "Pick a drawing and start creating. Your colors are always welcome."
+msgstr "בחרו ציור והתחילו ליצור. כל הצבעים שלכם נהדרים."
+
+msgid "Pictures to paint"
+msgstr "ציורים לצביעה"
+
+msgid "Paint this picture"
+msgstr "צבעו את הציור"
+
+msgid "New pictures are coming soon"
+msgstr "ציורים חדשים יגיעו בקרוב"
+
+msgid "We are preparing the first drawing for you."
+msgstr "אנחנו מכינים עבורכם את הציור הראשון."
+
+msgid "Paint %(title)s"
+msgstr "צביעת %(title)s"
+
+msgid "Choose another picture"
+msgstr "בחרו ציור אחר"
+
+msgid "Choose a color, then tap a space in the picture."
+msgstr "בחרו צבע ואז געו באזור בציור."
+
+msgid "The picture could not be loaded. Please try again."
+msgstr "לא הצלחנו לטעון את הציור. נסו שוב."
+
+msgid "Color added"
+msgstr "הצבע נוסף"
+
+msgid "Picture cleared"
+msgstr "הציור נוקה"
+
+msgid "Clear all colors from this picture?"
+msgstr "לנקות את כל הצבעים מהציור?"
+
+msgid "Painting tools"
+msgstr "כלי צביעה"
+
+msgid "Colors"
+msgstr "צבעים"
+
+msgid "Red"
+msgstr "אדום"
+
+msgid "Orange"
+msgstr "כתום"
+
+msgid "Yellow"
+msgstr "צהוב"
+
+msgid "Green"
+msgstr "ירוק"
+
+msgid "Blue"
+msgstr "כחול"
+
+msgid "Purple"
+msgstr "סגול"
+
+msgid "Brown"
+msgstr "חום"
+
+msgid "White"
+msgstr "לבן"
+
+msgid "Painting history"
+msgstr "היסטוריית הצביעה"
+
+msgid "Undo"
+msgstr "ביטול"
+
+msgid "Redo"
+msgstr "ביצוע מחדש"
+
+msgid "Clear"
+msgstr "ניקוי"
+
+msgid "Loading picture…"
+msgstr "הציור נטען…"
+
+msgid "Stroke added"
+msgstr "הקו נוסף"
+
+msgid "Paint erased"
+msgstr "הצבע נמחק"
+
+msgid "Tool"
+msgstr "כלי"
+
+msgid "Fill"
+msgstr "מילוי"
+
+msgid "Brush"
+msgstr "מברשת"
+
+msgid "Eraser"
+msgstr "מחק"
+
+msgid "Pan"
+msgstr "הזזה"
+
+msgid "Brush size"
+msgstr "גודל המברשת"
+
+msgid "Small"
+msgstr "קטן"
+
+msgid "Medium"
+msgstr "בינוני"
+
+msgid "Large"
+msgstr "גדול"
+
+msgid "Zoom controls"
+msgstr "פקדי תקריב"
+
+msgid "Zoom out"
+msgstr "התרחקות"
+
+msgid "Zoom in"
+msgstr "התקרבות"
+
+msgid "Reset view"
+msgstr "איפוס התצוגה"
+
+msgid "Painting canvas. Select a tool and interact with the picture."
+msgstr "משטח צביעה. בחרו כלי ועבדו עם הציור."
+
+msgid "Saving…"
+msgstr "שומר…"
+
+msgid "Saved"
+msgstr "נשמר"
+
+msgid "Could not save. Your work is kept on this device."
+msgstr "לא הצלחנו לשמור. העבודה נשמרה במכשיר הזה."
+
+msgid "Offline. Your work is kept on this device."
+msgstr "אין חיבור לרשת. העבודה נשמרה במכשיר הזה."
+
+msgid "This painting changed in another tab. Reload to continue."
+msgstr "הציור השתנה בכרטיסייה אחרת. טענו מחדש כדי להמשיך."
+
+msgid "Not saved yet"
+msgstr "עדיין לא נשמר"
+
+msgid "My paintings"
+msgstr "הציורים שלי"
+
+msgid "Keep creating"
+msgstr "ממשיכים ליצור"
+
+msgid "Open a painting to continue where you left off."
+msgstr "פתחו ציור כדי להמשיך מהמקום שבו עצרתם."
+
+msgid "Last saved %(date)s"
+msgstr "נשמר לאחרונה %(date)s"
+
+msgid "Continue painting"
+msgstr "המשיכו לצבוע"
+
+msgid "Delete"
+msgstr "מחיקה"
+
+msgid "No saved paintings yet"
+msgstr "עדיין אין ציורים שמורים"
+
+msgid "Choose a picture and add your first colors."
+msgstr "בחרו ציור והוסיפו את הצבעים הראשונים."
+
+msgid "Delete this painting? This cannot be undone."
+msgstr "למחוק את הציור? אי אפשר לבטל את הפעולה."
+
+msgid "The painting could not be deleted. Please try again."
+msgstr "לא הצלחנו למחוק את הציור. נסו שוב."
+
+msgid "Brush behavior"
+msgstr "התנהגות המברשת"
+
+msgid "Stay inside lines"
+msgstr "צביעה בתוך הקווים"
+
+msgid "Free brush"
+msgstr "מברשת חופשית"

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Choose a picture") }} · {{ _("Painting Playground") }}{% endblock %}
+
+{% block content %}
+  <section class="hero" aria-labelledby="gallery-title">
+    <p class="eyebrow">{{ _("Make something colorful") }}</p>
+    <h1 id="gallery-title">{{ _("Choose a picture to paint") }}</h1>
+    <p>{{ _("Pick a drawing and start creating. Your colors are always welcome.") }}</p>
+  </section>
+
+  {% if sketches %}
+    <ul class="gallery" aria-label="{{ _('Pictures to paint') }}">
+      {% for sketch in sketches %}
+        <li class="sketch-card">
+          <article>
+            <a
+              class="sketch-card__link"
+              href="{{ url_for('web.paint', slug=sketch.slug) }}"
+            >
+              <div class="sketch-card__preview">
+                <img
+                  src="{{ url_for('web.sketch_preview', slug=sketch.slug) }}"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <h2>
+                {% if current_locale() == "he" and sketch.title_he %}
+                  {{ sketch.title_he }}
+                {% else %}
+                  {{ sketch.title_en }}
+                {% endif %}
+              </h2>
+              <span class="button-like">{{ _("Paint this picture") }}</span>
+            </a>
+          </article>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <section class="empty-state" aria-labelledby="empty-title">
+      <svg aria-hidden="true" viewBox="0 0 120 90" width="160" height="120">
+        <path d="M18 68 43 40l17 18 14-14 29 24" />
+        <circle cx="79" cy="25" r="9" />
+      </svg>
+      <h2 id="empty-title">{{ _("New pictures are coming soon") }}</h2>
+      <p>{{ _("We are preparing the first drawing for you.") }}</p>
+    </section>
+  {% endif %}
+{% endblock %}

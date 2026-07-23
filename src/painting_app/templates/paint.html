@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% set display_title = sketch.title_he if current_locale() == "he" and sketch.title_he else sketch.title_en %}
+
+{% block title %}{{ _("Paint %(title)s", title=display_title) }} · {{ _("Painting Playground") }}{% endblock %}
+
+{% block content %}
+  <div class="paint-page">
+    <header class="paint-page__header">
+      <a class="back-link" href="{{ url_for('web.gallery') }}">
+        <span aria-hidden="true">‹</span>
+        {{ _("Choose another picture") }}
+      </a>
+      <h1>{{ display_title }}</h1>
+      <p>{{ _("Choose a color, then tap a space in the picture.") }}</p>
+    </header>
+
+    <section
+      id="painting-app"
+      class="painting-workspace"
+      data-background-url="{{ background_url }}"
+      data-line-art-url="{{ line_art_url }}"
+      data-region-map-url="{{ region_map_url }}"
+      data-load-error="{{ _('The picture could not be loaded. Please try again.') }}"
+      data-filled-message="{{ _('Color added') }}"
+      data-stroke-message="{{ _('Stroke added') }}"
+      data-erased-message="{{ _('Paint erased') }}"
+      data-cleared-message="{{ _('Picture cleared') }}"
+      data-clear-confirmation="{{ _('Clear all colors from this picture?') }}"
+      data-csrf-token="{{ csrf_token }}"
+      data-project-id="{{ project_id }}"
+      data-projects-url="{{ url_for('projects.create_project') }}"
+      data-sketch-slug="{{ sketch.slug }}"
+      data-sketch-version-id="{{ version.id }}"
+      data-saving-message="{{ _('Saving…') }}"
+      data-saved-message="{{ _('Saved') }}"
+      data-save-error-message="{{ _('Could not save. Your work is kept on this device.') }}"
+      data-offline-message="{{ _('Offline. Your work is kept on this device.') }}"
+      data-conflict-message="{{ _('This painting changed in another tab. Reload to continue.') }}"
+    >
+      <div class="paint-toolbar" aria-label="{{ _('Painting tools') }}">
+        <fieldset class="tool-picker">
+          <legend>{{ _("Tool") }}</legend>
+          <div class="segmented-control">
+            {% for tool, label in [
+              ("fill", _("Fill")),
+              ("brush", _("Brush")),
+              ("eraser", _("Eraser")),
+              ("pan", _("Pan"))
+            ] %}
+              <button
+                type="button"
+                class="tool-choice"
+                data-tool="{{ tool }}"
+                aria-pressed="{{ 'true' if loop.first else 'false' }}"
+              >{{ label }}</button>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <fieldset class="palette">
+          <legend>{{ _("Colors") }}</legend>
+          <div class="palette__colors" role="radiogroup">
+            {% for color, name in [
+              ("#ef476f", _("Red")),
+              ("#ff9f1c", _("Orange")),
+              ("#ffd166", _("Yellow")),
+              ("#36b37e", _("Green")),
+              ("#118ab2", _("Blue")),
+              ("#7157d9", _("Purple")),
+              ("#8d5524", _("Brown")),
+              ("#ffffff", _("White"))
+            ] %}
+              <button
+                class="color-choice"
+                type="button"
+                role="radio"
+                aria-checked="{{ 'true' if loop.first else 'false' }}"
+                aria-label="{{ name }}"
+                data-color="{{ color }}"
+                style="--swatch: {{ color }}"
+              ></button>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <fieldset class="size-picker" disabled>
+          <legend>{{ _("Brush size") }}</legend>
+          <div class="segmented-control">
+            {% for size, label in [
+              ("small", _("Small")),
+              ("medium", _("Medium")),
+              ("large", _("Large"))
+            ] %}
+              <button
+                type="button"
+                class="size-choice"
+                data-size="{{ size }}"
+                aria-pressed="{{ 'true' if size == 'medium' else 'false' }}"
+              >{{ label }}</button>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <fieldset class="brush-mode-picker" disabled>
+          <legend>{{ _("Brush behavior") }}</legend>
+          <div class="segmented-control">
+            {% for mode, label in [
+              ("bounded", _("Stay inside lines")),
+              ("free", _("Free brush"))
+            ] %}
+              <button
+                type="button"
+                class="brush-mode-choice"
+                data-brush-mode="{{ mode }}"
+                aria-pressed="{{ 'true' if loop.first else 'false' }}"
+              >{{ label }}</button>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <div class="history-controls" aria-label="{{ _('Painting history') }}">
+          <button id="undo-button" type="button" disabled>
+            {{ _("Undo") }}
+          </button>
+          <button id="redo-button" type="button" disabled>
+            {{ _("Redo") }}
+          </button>
+          <button id="clear-button" type="button" disabled>
+            {{ _("Clear") }}
+          </button>
+        </div>
+
+        <div class="zoom-controls" aria-label="{{ _('Zoom controls') }}">
+          <button id="zoom-out-button" type="button" aria-label="{{ _('Zoom out') }}">
+            −
+          </button>
+          <output id="zoom-level" for="zoom-in-button zoom-out-button">
+            100%
+          </output>
+          <button id="zoom-in-button" type="button" aria-label="{{ _('Zoom in') }}">
+            +
+          </button>
+          <button id="reset-view-button" type="button">
+            {{ _("Reset view") }}
+          </button>
+        </div>
+
+        <p id="save-status" class="save-status" role="status">
+          {{ _("Not saved yet") }}
+        </p>
+      </div>
+
+      <div id="canvas-viewport" class="canvas-viewport">
+        <div
+          id="canvas-stage"
+          class="canvas-stage"
+          style="aspect-ratio: {{ version.width }} / {{ version.height }}"
+        >
+          <canvas
+            id="background-canvas"
+            width="{{ version.width }}"
+            height="{{ version.height }}"
+            aria-hidden="true"
+          ></canvas>
+          <canvas
+            id="paint-canvas"
+            width="{{ version.width }}"
+            height="{{ version.height }}"
+            tabindex="0"
+            aria-label="{{ _('Painting canvas. Select a tool and interact with the picture.') }}"
+          ></canvas>
+          <canvas
+            id="line-art-canvas"
+            width="{{ version.width }}"
+            height="{{ version.height }}"
+            aria-hidden="true"
+          ></canvas>
+          <div id="canvas-loading" class="canvas-loading" role="status">
+            {{ _("Loading picture…") }}
+          </div>
+        </div>
+      </div>
+      <p id="paint-status" class="visually-hidden" aria-live="polite"></p>
+    </section>
+  </div>
+  <script
+    src="{{ url_for('static', filename='scripts/painting.js') }}"
+    type="module"
+  ></script>
+{% endblock %}

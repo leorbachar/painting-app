@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("My paintings") }} · {{ _("Painting Playground") }}{% endblock %}
+
+{% block content %}
+  <section class="projects-page" aria-labelledby="projects-title">
+    <header class="projects-page__header">
+      <p class="eyebrow">{{ _("Keep creating") }}</p>
+      <h1 id="projects-title">{{ _("My paintings") }}</h1>
+      <p>{{ _("Open a painting to continue where you left off.") }}</p>
+    </header>
+
+    {% if projects %}
+      <ul class="project-gallery">
+        {% for project in projects %}
+          {% set sketch = project.sketch_version.sketch %}
+          {% set title = sketch.title_he if current_locale() == "he" and sketch.title_he else sketch.title_en %}
+          <li class="project-card" data-project-card="{{ project.id }}">
+            <article>
+              <a
+                class="project-card__resume"
+                href="{{ url_for('web.paint', slug=sketch.slug, project=project.id) }}"
+              >
+                {% if project.thumbnail_path %}
+                  <img
+                    src="{{ url_for('web.project_thumbnail', project_id=project.id) }}"
+                    alt=""
+                    loading="lazy"
+                  >
+                {% else %}
+                  <img
+                    src="{{ url_for('web.sketch_preview', slug=sketch.slug) }}"
+                    alt=""
+                    loading="lazy"
+                  >
+                {% endif %}
+                <span class="project-card__title">
+                  {{ project.title or title }}
+                </span>
+                <span class="project-card__date">
+                  {{ _("Last saved %(date)s", date=project.updated_at|datetimeformat("medium")) }}
+                </span>
+                <span class="button-like">{{ _("Continue painting") }}</span>
+              </a>
+              <button
+                type="button"
+                class="delete-project"
+                data-project-id="{{ project.id }}"
+              >{{ _("Delete") }}</button>
+            </article>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <section class="empty-state">
+        <h2>{{ _("No saved paintings yet") }}</h2>
+        <p>{{ _("Choose a picture and add your first colors.") }}</p>
+        <a class="button-like" href="{{ url_for('web.gallery') }}">
+          {{ _("Choose a picture") }}
+        </a>
+      </section>
+    {% endif %}
+  </section>
+  <div
+    id="projects-app"
+    data-projects-url="{{ url_for('projects.list_projects') }}"
+    data-csrf-token="{{ csrf_token }}"
+    data-delete-confirmation="{{ _('Delete this painting? This cannot be undone.') }}"
+    data-delete-error="{{ _('The painting could not be deleted. Please try again.') }}"
+  ></div>
+  <script
+    src="{{ url_for('static', filename='scripts/projects.js') }}"
+    type="module"
+  ></script>
+{% endblock %}
